@@ -67,7 +67,10 @@ Ratio > 1 : la version C est plus rapide.
 
 - **LLM utilisé :** Claude (Anthropic), modèle Claude Opus 5.5, via Claude Code (agent qui exécute les commandes).
 - **Ce que l'IA a fait :** préparation du Codespace et du compose, lancement des conteneurs, compilation d'OSU, exécution des mesures, calcul des moyennes, première rédaction de ce rapport.
-- **Ce que j'ai fait / vérifié :** _à compléter_
+- **Ce que j'ai fait / vérifié :**
+  - j'ai suivi et validé chaque étape au fur et à mesure (choix du Codespace, création du dépôt, lancement des mesures, rédaction) ;
+  - j'ai relu ce rapport et ce que l'IA a produit (commandes, tableau, interprétation) ;
+  - j'ai relancé moi-même les commandes de mesure pour vérifier l'exactitude des résultats.
 - **Prompts utilisés (résumés) :**
   1. « Regarde le TP, fais-moi un débrief rapide : ce que je dois faire, comment le faire, et comment récupérer et lancer Docker. »
   2. « Récupère les audios de mon collègue, transcris-les et dis-moi ce qu'on va faire. »
