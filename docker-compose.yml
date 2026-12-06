@@ -1,0 +1,41 @@
+# Adapté du docker-compose.yml du CM1 (J.-M. Batto) :
+# réseau bridge 10.0.1.0/24 au lieu de l'overlay Swarm (un seul hôte : le Codespace).
+name: m2chps-mpi41
+
+services:
+  mpihead:
+    image: jmbatto/m2chps-mpi41:latest
+    platform: linux/amd64
+    volumes:
+      - usrlocalvarmpi-foo:/usr/local/var/mpishare
+    networks: [mpinet]
+    secrets: &sec
+      - source: "id_rsa"
+        target: "/home/mpiuser/.ssh-source/id_rsa"
+      - source: "id_rsa_mpi_pub"
+        target: "/home/mpiuser/.ssh-source/id_rsa.pub"
+      - source: "authorized_keys"
+        target: "/home/mpiuser/.ssh-source/authorized_keys"
+  mpinode:
+    image: jmbatto/m2chps-mpi41:latest
+    platform: linux/amd64
+    volumes:
+      - usrlocalvarmpi-foo:/usr/local/var/mpishare
+    networks: [mpinet]
+    secrets: *sec
+
+secrets:
+  id_rsa_mpi_pub:
+    file: ssh/id_rsa.mpi.pub
+  id_rsa:
+    file: ssh/id_rsa.mpi
+  authorized_keys:
+    file: ssh/id_rsa.mpi.pub
+networks:
+  mpinet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.1.0/24
+volumes:
+  usrlocalvarmpi-foo:
