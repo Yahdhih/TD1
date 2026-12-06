@@ -73,9 +73,8 @@ Ratio > 1 : la version C est plus rapide.
   - j'ai relancé moi-même les commandes de mesure pour vérifier l'exactitude des résultats.
 - **Prompts utilisés (résumés) :**
   1. « Regarde le TP, fais-moi un débrief rapide : ce que je dois faire, comment le faire, et comment récupérer et lancer Docker. »
-  2. « Récupère les audios de mon collègue, transcris-les et dis-moi ce qu'on va faire. »
-  3. « Crée un dépôt privé TD1 et ouvre un Codespace pour faire les mesures. »
-  4. « Rédige le README du rapport avec le tableau et l'interprétation. »
+  2. « Crée un dépôt privé TD1 et ouvre un Codespace pour faire les mesures. »
+  3. « Rédige le README du rapport avec le tableau et l'interprétation. »
 
 ## 5. Reproduire
 
