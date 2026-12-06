@@ -76,6 +76,20 @@ Ratio > 1 : la version C est plus rapide.
   2. « Crée un dépôt privé TD1 et ouvre un Codespace pour faire les mesures. »
   3. « Rédige le README du rapport avec le tableau et l'interprétation. »
 
+- **Démarche suivie par l'agent IA (ses propres étapes et commandes) :**
+  1. *Comprendre le TP* : lecture des diapos 56-67 du CM1 (`pdftotext`, rendu des pages en image) → objectif : comparer `osu_bw` en C et `osu_bw.py` (mpi4py).
+  2. *Choisir l'environnement* : vérification sur Docker Hub que `jmbatto/m2chps-mpi41` n'existe qu'en **amd64** → impossible sur Mac Apple Silicon → GitHub Codespace.
+  3. *Créer le Codespace* :
+     `gh repo create TD1 --private --source . --push` puis
+     `gh codespace create -R Yahdhih/TD1 -m standardLinux32gb` (4 cœurs).
+     1er essai en échec (la *feature* `docker-in-docker` ne s'installait pas, Codespace en mode *recovery*, diagnostiqué avec `gh codespace logs`) → passage à l'image `mcr.microsoft.com/devcontainers/universal:2` qui contient déjà Docker.
+  4. *Adapter le compose du CM1* : réseau overlay Swarm remplacé par un réseau bridge `10.0.1.0/24` (même sous-réseau que la commande `mpirun` du cours), clés SSH générées dans le Codespace (`ssh-keygen`).
+  5. *Lancer le cluster* : `docker compose up -d` puis `docker exec m2chps-mpi41-mpihead-1 …` pour repérer `mpirun`, `/opt/venv/bin/python3` et `~/mpi4py_benchmarks/osu_bw.py`.
+  6. *Version C* : dans l'espace partagé `/usr/local/var/mpishare` : `wget` OSU 7.3, `./configure CC=mpicc CXX=mpicxx`, `make -C c/mpi/pt2pt`.
+  7. *Mesures* : boucle de 3 exécutions alternées C / Python avec la même commande `mpirun … -n 2 -host mpihead,mpinode`, sorties enregistrées dans `resultats/`.
+  8. *Analyse* : petit script Python qui lit les 6 fichiers, calcule la moyenne par taille et le ratio C/Python → `resultats/tableau.md` ; examen de la dispersion (ex. C à 4 Mo : 2381 → 2732 Mo/s) pour juger ce qui est significatif.
+  9. *Rapport et rendu* : rédaction de ce README, arrêt du Codespace (`gh codespace stop`), push sur GitHub et sur la forge.
+
 ## 5. Reproduire
 
 ```bash
